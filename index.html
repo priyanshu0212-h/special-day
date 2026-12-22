@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Birthday Gift - Pihuuu ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #17152b;
+    color: white;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 48px);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+button {
+    background: #ff477e;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 30px;
+    margin: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #ff75a2;
+}
+
+input {
+    padding: 14px;
+    border-radius: 25px;
+    border: none;
+    text-align: center;
+    margin: 15px;
+    outline: none;
+    font-size: 17px;
+    width: 220px;
+}
+
+/* OPENING */
+
+#opening {
+    background: radial-gradient(circle, #44204b, #100f20);
+}
+
+.clock {
+    font-size: 75px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.15); }
+}
+
+/* QUESTIONS */
+
+#questions {
+    background: linear-gradient(135deg,#ffb6c9,#a78bfa);
+    color: #57264b;
+}
+
+.question-img {
+    font-size: 85px;
+    margin: 20px;
+}
+
+/* HEARTS */
+
+#hearts {
+    background: linear-gradient(135deg,#ffafbd,#ffc3a0);
+    color: #8d174c;
+}
+
+.heart {
+    font-size: 65px;
+    display: inline-block;
+    margin: 15px;
+    animation: float 2s infinite alternate;
+    cursor: pointer;
+}
+
+@keyframes float {
+    to { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* MEMORIES */
+
+#memories {
+    background: #fff0f5;
+    color: #9b2857;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px;
+}
+
+.photo {
+    background: white;
+    padding: 10px;
+    border: 3px solid pink;
+    border-radius: 10px;
+    width: 150px;
+    box-shadow: 0 5px 15px #0002;
+    transform: rotate(-3deg);
+    transition: .3s;
+}
+
+.photo:nth-child(even) {
+    transform: rotate(4deg);
+}
+
+.photo:hover {
+    transform: scale(1.1) rotate(0);
+}
+
+.photo img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.photo p {
+    font-size: 13px;
+}
+
+/* LETTER */
+
+#letter {
+    background: linear-gradient(135deg,#9c7acb,#503c78);
+}
+
+.letter-box {
+    background: #fff5f9;
+    color: #713c68;
+    padding: 30px;
+    max-width: 550px;
+    border-radius: 15px;
+    line-height: 2;
+    box-shadow: 0 10px 35px #0004;
+}
+
+/* CAKE */
+
+#cake {
+    background: linear-gradient(135deg,#ffc5d5,#ff8fab);
+    color: #9e2252;
+}
+
+.cake {
+    font-size: 130px;
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    to { transform: translateY(-12px); }
+}
+
+/* FLOATING DECORATIONS */
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: rise 7s linear infinite;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="opening">
+
+    <div class="clock">🎁</div>
+
+    <h1>Secret <span style="color:#ff477e">
+    Birthday Gift</span></h1>
+
+    <p>A little surprise is waiting for you...</p>
+
+    <button onclick="next('password')">
+        Open Your Surprise ❤️
+    </button>
+
+</section>
+
+
+<!-- SCREEN 2 -->
+<section class="screen" id="password">
+
+    <h1>🔐 Secret Surprise</h1>
+
+    <p>Enter your secret password, Pihuuu!</p>
+
+    <input id="pass" placeholder="Enter password">
+
+    <button onclick="checkPassword()">Unlock ❤️</button>
+
+    <p id="error"></p>
+
+</section>
+
+
+<!-- SCREEN 3 -->
+<section class="screen" id="questions">
+
+    <h1>Hey Pihuuu! 💗</h1>
+
+    <div class="question-img">🥰</div>
+
+    <p>Are you ready for your special birthday surprise?</p>
+
+    <button onclick="next('hearts')">YES! 💕</button>
+
+    <button onclick="next('hearts')">Of course YES! 😁</button>
+
+</section>
+
+
+<!-- SCREEN 4 -->
+<section class="screen" id="hearts">
+
+    <h1>Little Hearts For You 💖</h1>
+
+    <p>Every heart has a little surprise!</p>
+
+    <div>
+        <span class="heart" onclick="heartClick(this)">❤️</span>
+        <span class="heart" onclick="heartClick(this)">💗</span>
+        <span class="heart" onclick="heartClick(this)">💝</span>
+    </div>
+
+    <p id="heart-message">Tap a heart to discover a message!</p>
+
+    <button onclick="next('memories')">
+        See Your Memories 📸
+    </button>
+
+</section>
+
+
+<!-- SCREEN 5 -->
+<section class="screen" id="memories">
+
+    <h1>Our Beautiful Memories 📸</h1>
+
+    <p>Some little moments worth remembering...</p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="photo1.jpg" alt="Memory 1">
+            <p>Beautiful Moment 💗</p>
+        </div>
+
+        <div class="photo">
+            <img src="photo2.jpg" alt="Memory 2">
+            <p>Special Smile 🌸</p>
+        </div>
+
+        <div class="photo">
+            <img src="photo3.jpg" alt="Memory 3">
+            <p>Forever Memories ❤️</p>
+        </div>
+
+    </div>
+
+    <button onclick="next('letter')">
+        Read Your Letter 💌
+    </button>
+
+</section>
+
+
+<!-- SCREEN 6 -->
+<section class="screen" id="letter">
+
+    <h1>A Little Letter For You 💌</h1>
+
+    <div class="letter-box">
+
+        <h2>Dear Pihuuu ❤️</h2>
+
+        <p>
+        Happiest Birthday to you!
+        🎂
+
+        <br><br>
+
+        Today is all about celebrating you.
+
+        May your life always be filled with
+        happiness, beautiful memories,
+        endless smiles and amazing moments.
+
+        <br><br>
+
+        Never stop smiling and never stop
+        being the wonderful person you are.
+
+        <br><br>
+
+        You deserve all the happiness
+        in the world!
+
+        <br><br>
+
+        Keep shining, Pihuuu! ✨
+
+        <br><br>
+
+        With lots of wishes and love ❤️
+        </p>
+
+    </div>
+
+    <button onclick="next('cake')">
+        One Last Surprise 🎂
+    </button>
+
+</section>
+
+
+<!-- SCREEN 7 -->
+<section class="screen" id="cake">
+
+    <h1>HAPPY BIRTHDAY PIHUUU! 🎉</h1>
+
+    <div class="cake">🎂</div>
+
+    <h2>Make a Wish! ✨</h2>
+
+    <p>
+        May all your dreams come true!
+        <br>
+        Stay happy, stay blessed! ❤️
+    </p>
+
+    <button onclick="celebrate()">Celebrate 🎊</button>
+
+    <p id="final-message"></p>
+
+</section>
+
+
+<script>
+
+function next(id) {
+
+    document.querySelectorAll('.screen').forEach(s => {
+        s.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    window.scrollTo(0,0);
+}
+
+
+// CHANGE PASSWORD HERE
+const SECRET_PASSWORD = "pihuuu";
+
+function checkPassword() {
+
+    let entered = document.getElementById("pass").value;
+
+    if(entered.toLowerCase() === SECRET_PASSWORD) {
+
+        next('questions');
+
+    } else {
+
+        document.getElementById("error").innerText =
+        "Oops! Try again, Pihuuu ❤️";
+
+    }
+
+}
+
+
+// HEART MESSAGES
+
+const messages = [
+    "You are one of a kind! ❤️",
+    "Keep smiling always! 🌸",
+    "You deserve endless happiness! 💗"
+];
+
+let heartCount = 0;
+
+function heartClick(element) {
+
+    document.getElementById("heart-message").innerText =
+    messages[heartCount % messages.length];
+
+    heartCount++;
+
+    element.style.transform = "scale(1.5)";
+
+}
+
+
+// FLOATING HEARTS AND CONFETTI
+
+function createFloating() {
+
+    const item = document.createElement("div");
+
+    item.className = "floating";
+
+    const symbols = ["❤️","💗","✨","🌸","🎉"];
+
+    item.innerText =
+    symbols[Math.floor(Math.random()*symbols.length)];
+
+    item.style.left = Math.random()*100 + "vw";
+
+    item.style.fontSize = (15 + Math.random()*25) + "px";
+
+    item.style.animationDuration = (4 + Math.random()*4) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(),8000);
+
+}
+
+setInterval(createFloating,400);
+
+
+// FINAL CELEBRATION
+
+function celebrate() {
+
+    for(let i=0;i<60;i++) {
+
+        setTimeout(createFloating,i*40);
+
+    }
+
+    document.getElementById("final-message").innerText =
+    "🎉 Once again, HAPPY BIRTHDAY PIHUUU! ❤️";
+
+}
+
+</script>
+
+</body>
+</html>
